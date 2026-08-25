@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>냉장고 한 끼</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header><a class="brand" href="/">냉장고 한 끼</a><span>가지고 있는 재료로 오늘의 메뉴를 찾아요</span></header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">FRIDGE TO RECIPE</p>
+        <h1>냉장고 속 재료로<br />오늘 바로 만들 요리 찾기</h1>
+        <p>재료를 입력하면 보유 재료와 가장 잘 맞는 레시피를 추천해 드립니다.</p>
+        <div class="search-box">
+          <label for="ingredients">보유 재료</label>
+          <div class="ingredient-input-wrap">
+            <div id="ingredientChips" class="ingredient-chips"></div>
+            <input id="ingredients" placeholder="재료를 입력하고 Enter를 누르세요" autocomplete="off" autofocus />
+            <ul id="suggestions" class="suggestions" hidden></ul>
+          </div>
+          <button id="searchButton">레시피 찾기</button>
+        </div>
+        <p class="hint">재료를 입력한 뒤 Enter를 누르면 추가됩니다. 여러 재료를 계속 입력해 보세요.</p>
+      </section>
+      <section class="results-section">
+        <div class="section-title"><div><p class="eyebrow">RECOMMENDATION</p><h2 id="resultTitle">추천 레시피</h2></div><label class="result-limit" for="resultCount">표시 개수 <select id="resultCount"><option value="12">12개</option><option value="30">30개</option><option value="60">60개</option></select></label></div>
+        <div id="results" class="recipe-grid"><p class="loading">레시피 데이터를 불러오는 중입니다.</p></div>
+      </section>
+    </main>
+    <template id="recipeTemplate">
+      <article class="recipe-card">
+        <img class="recipe-image" alt="" />
+        <div class="recipe-content"><div class="match"></div><h3></h3><p class="meta"></p><p class="ingredient-list"></p><a target="_blank" rel="noopener">만개의레시피에서 조리법 보기 →</a></div>
+      </article>
+    </template>
+    <footer>레시피 정보 출처: 만개의레시피 · 조리법은 원문 페이지에서 확인하세요.</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
